@@ -13,6 +13,31 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			background: 'hsl(var(--background))',
+  			foreground: 'hsl(var(--foreground))',
+  			card: {
+  				DEFAULT: 'hsl(var(--card))',
+  				foreground: 'hsl(var(--card-foreground))'
+  			},
+  			popover: {
+  				DEFAULT: 'hsl(var(--popover))',
+  				foreground: 'hsl(var(--popover-foreground))'
+  			},
+  			muted: {
+  				DEFAULT: 'hsl(var(--muted))',
+  				foreground: 'hsl(var(--muted-foreground))'
+  			},
+  			accent: {
+  				DEFAULT: '#3B82F6',
+  				foreground: '#FFFFFF'
+  			},
+  			destructive: {
+  				DEFAULT: 'hsl(var(--destructive))',
+  				foreground: 'hsl(var(--destructive-foreground))'
+  			},
+  			border: 'hsl(var(--border))',
+  			input: 'hsl(var(--input))',
+  			ring: 'hsl(var(--ring))',
   			primary: {
   				DEFAULT: '#22C55E',
   				foreground: '#000000',
@@ -20,10 +45,6 @@ module.exports = {
   			},
   			secondary: {
   				DEFAULT: '#F43F5E',
-  				foreground: '#FFFFFF'
-  			},
-  			accent: {
-  				DEFAULT: '#3B82F6',
   				foreground: '#FFFFFF'
   			},
   			neutral: {
