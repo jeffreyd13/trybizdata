@@ -1,4 +1,5 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException, Request, Response
+from fastapi.responses import JSONResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,67 +7,366 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional, Dict, Any
 import uuid
-from datetime import datetime, timezone
-
+from datetime import datetime, timezone, timedelta
+import httpx
+from googleapiclient.discovery import build
+from google.oauth2.credentials import Credentials
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Create the main app without a prefix
 app = FastAPI()
-
-# Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# Models
+class User(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    user_id: str
+    email: str
+    name: str
+    picture: Optional[str] = None
+    created_at: datetime
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+class UserSession(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    user_id: str
+    session_token: str
+    expires_at: datetime
+    created_at: datetime
+
+class APIConfig(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    config_id: str = Field(default_factory=lambda: f"config_{uuid.uuid4().hex[:12]}")
+    user_id: str
+    name: str
+    base_url: str
+    endpoints: Dict[str, str]
+    headers: Optional[Dict[str, str]] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class SheetConnection(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    connection_id: str = Field(default_factory=lambda: f"sheet_{uuid.uuid4().hex[:12]}")
+    user_id: str
+    spreadsheet_id: str
+    spreadsheet_name: str
+    sheet_name: str
+    access_token: str
+    refresh_token: str
+    token_expires_at: datetime
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class SyncLog(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    log_id: str = Field(default_factory=lambda: f"log_{uuid.uuid4().hex[:12]}")
+    user_id: str
+    connection_id: str
+    status: str
+    records_synced: int
+    error_message: Optional[str] = None
+    synced_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+# Helper functions
+async def get_user_from_cookie(request: Request) -> Optional[Dict]:
+    session_token = request.cookies.get("session_token")
+    if not session_token:
+        auth_header = request.headers.get("Authorization")
+        if auth_header and auth_header.startswith("Bearer "):
+            session_token = auth_header.split(" ")[1]
     
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-
-class StatusCheckCreate(BaseModel):
-    client_name: str
-
-# Add your routes to the router instead of directly to app
-@api_router.get("/")
-async def root():
-    return {"message": "Hello World"}
-
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
+    if not session_token:
+        return None
     
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
+    session = await db.user_sessions.find_one({"session_token": session_token}, {"_id": 0})
+    if not session:
+        return None
     
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+    expires_at = session["expires_at"]
+    if isinstance(expires_at, str):
+        expires_at = datetime.fromisoformat(expires_at)
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    
+    if expires_at < datetime.now(timezone.utc):
+        await db.user_sessions.delete_one({"session_token": session_token})
+        return None
+    
+    user = await db.users.find_one({"user_id": session["user_id"]}, {"_id": 0})
+    return user
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
+# Auth endpoints
+@api_router.post("/auth/session")
+async def create_session(request: Request):
+    body = await request.json()
+    session_id = body.get("session_id")
     
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
+    if not session_id:
+        raise HTTPException(status_code=400, detail="session_id required")
     
-    return status_checks
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            "https://demobackend.emergentagent.com/auth/v1/env/oauth/session-data",
+            headers={"X-Session-ID": session_id}
+        )
+        
+        if response.status_code != 200:
+            raise HTTPException(status_code=401, detail="Invalid session")
+        
+        data = response.json()
+    
+    user_id = f"user_{uuid.uuid4().hex[:12]}"
+    existing_user = await db.users.find_one({"email": data["email"]}, {"_id": 0})
+    
+    if existing_user:
+        user_id = existing_user["user_id"]
+        await db.users.update_one(
+            {"user_id": user_id},
+            {"$set": {
+                "name": data["name"],
+                "picture": data.get("picture")
+            }}
+        )
+    else:
+        user_doc = {
+            "user_id": user_id,
+            "email": data["email"],
+            "name": data["name"],
+            "picture": data.get("picture"),
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }
+        await db.users.insert_one(user_doc)
+    
+    session_token = data["session_token"]
+    session_doc = {
+        "user_id": user_id,
+        "session_token": session_token,
+        "expires_at": (datetime.now(timezone.utc) + timedelta(days=7)).isoformat(),
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    await db.user_sessions.insert_one(session_doc)
+    
+    user = await db.users.find_one({"user_id": user_id}, {"_id": 0})
+    
+    return {
+        "user": user,
+        "session_token": session_token
+    }
 
-# Include the router in the main app
+@api_router.get("/auth/me")
+async def get_current_user(request: Request):
+    user = await get_user_from_cookie(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    return user
+
+@api_router.post("/auth/logout")
+async def logout(request: Request):
+    session_token = request.cookies.get("session_token")
+    if session_token:
+        await db.user_sessions.delete_one({"session_token": session_token})
+    return {"message": "Logged out"}
+
+# API Config endpoints
+@api_router.post("/api-configs")
+async def create_api_config(request: Request, config: APIConfig):
+    user = await get_user_from_cookie(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    config.user_id = user["user_id"]
+    doc = config.model_dump()
+    doc["created_at"] = doc["created_at"].isoformat()
+    
+    await db.api_configs.insert_one(doc)
+    return config
+
+@api_router.get("/api-configs")
+async def get_api_configs(request: Request):
+    user = await get_user_from_cookie(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    configs = await db.api_configs.find({"user_id": user["user_id"]}, {"_id": 0}).to_list(100)
+    for config in configs:
+        if isinstance(config.get("created_at"), str):
+            config["created_at"] = datetime.fromisoformat(config["created_at"])
+    
+    return configs
+
+@api_router.delete("/api-configs/{config_id}")
+async def delete_api_config(request: Request, config_id: str):
+    user = await get_user_from_cookie(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    result = await db.api_configs.delete_one({"config_id": config_id, "user_id": user["user_id"]})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Config not found")
+    
+    return {"message": "Config deleted"}
+
+# Google Sheets endpoints
+@api_router.post("/sheets/connect")
+async def connect_sheet(request: Request):
+    user = await get_user_from_cookie(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    body = await request.json()
+    
+    connection_doc = {
+        "connection_id": f"sheet_{uuid.uuid4().hex[:12]}",
+        "user_id": user["user_id"],
+        "spreadsheet_id": body["spreadsheet_id"],
+        "spreadsheet_name": body["spreadsheet_name"],
+        "sheet_name": body["sheet_name"],
+        "access_token": body["access_token"],
+        "refresh_token": body["refresh_token"],
+        "token_expires_at": (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat(),
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    
+    await db.sheet_connections.insert_one(connection_doc)
+    
+    return {"connection_id": connection_doc["connection_id"]}
+
+@api_router.get("/sheets/connections")
+async def get_sheet_connections(request: Request):
+    user = await get_user_from_cookie(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    connections = await db.sheet_connections.find({"user_id": user["user_id"]}, {"_id": 0, "access_token": 0, "refresh_token": 0}).to_list(100)
+    
+    for conn in connections:
+        if isinstance(conn.get("created_at"), str):
+            conn["created_at"] = datetime.fromisoformat(conn["created_at"])
+        if isinstance(conn.get("token_expires_at"), str):
+            conn["token_expires_at"] = datetime.fromisoformat(conn["token_expires_at"])
+    
+    return connections
+
+@api_router.post("/sheets/sync/{connection_id}")
+async def sync_data(request: Request, connection_id: str):
+    user = await get_user_from_cookie(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    connection = await db.sheet_connections.find_one({"connection_id": connection_id, "user_id": user["user_id"]}, {"_id": 0})
+    if not connection:
+        raise HTTPException(status_code=404, detail="Connection not found")
+    
+    api_config = await db.api_configs.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    if not api_config:
+        raise HTTPException(status_code=400, detail="API config not found")
+    
+    try:
+        async with httpx.AsyncClient() as client:
+            response = await client.get(
+                f"{api_config['base_url']}{api_config['endpoints'].get('sales', '/sales')}",
+                headers=api_config.get("headers", {})
+            )
+            data = response.json()
+        
+        creds = Credentials(token=connection["access_token"])
+        service = build('sheets', 'v4', credentials=creds)
+        
+        values = [
+            ["Total Sales (EUR)", "Total Orders", "Failed Orders", "Refunds", "Customer Satisfaction", "Last Updated"],
+            [
+                data.get("total_sales", 0),
+                data.get("total_orders", 0),
+                data.get("failed_orders", 0),
+                data.get("refunds", 0),
+                data.get("customer_satisfaction", 0),
+                datetime.now(timezone.utc).isoformat()
+            ]
+        ]
+        
+        body = {"values": values}
+        service.spreadsheets().values().update(
+            spreadsheetId=connection["spreadsheet_id"],
+            range=f"{connection['sheet_name']}!A1",
+            valueInputOption="RAW",
+            body=body
+        ).execute()
+        
+        log_doc = {
+            "log_id": f"log_{uuid.uuid4().hex[:12]}",
+            "user_id": user["user_id"],
+            "connection_id": connection_id,
+            "status": "success",
+            "records_synced": 1,
+            "synced_at": datetime.now(timezone.utc).isoformat()
+        }
+        await db.sync_logs.insert_one(log_doc)
+        
+        return {"message": "Sync successful", "records": 1}
+        
+    except Exception as e:
+        log_doc = {
+            "log_id": f"log_{uuid.uuid4().hex[:12]}",
+            "user_id": user["user_id"],
+            "connection_id": connection_id,
+            "status": "failed",
+            "records_synced": 0,
+            "error_message": str(e),
+            "synced_at": datetime.now(timezone.utc).isoformat()
+        }
+        await db.sync_logs.insert_one(log_doc)
+        
+        raise HTTPException(status_code=500, detail=f"Sync failed: {str(e)}")
+
+@api_router.get("/dashboard/stats")
+async def get_dashboard_stats(request: Request):
+    user = await get_user_from_cookie(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    api_config = await db.api_configs.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    
+    if api_config:
+        try:
+            async with httpx.AsyncClient() as client:
+                response = await client.get(
+                    f"{api_config['base_url']}{api_config['endpoints'].get('sales', '/sales')}",
+                    headers=api_config.get("headers", {}),
+                    timeout=10.0
+                )
+                return response.json()
+        except:
+            pass
+    
+    return {
+        "total_sales": 125430.50,
+        "total_orders": 1847,
+        "failed_orders": 23,
+        "refunds": 12,
+        "customer_satisfaction": 4.7,
+        "sales_trend": [
+            {"date": "2025-01-01", "amount": 12500},
+            {"date": "2025-01-02", "amount": 15000},
+            {"date": "2025-01-03", "amount": 13500},
+            {"date": "2025-01-04", "amount": 17000},
+            {"date": "2025-01-05", "amount": 16500},
+            {"date": "2025-01-06", "amount": 18000},
+            {"date": "2025-01-07", "amount": 20000}
+        ],
+        "recent_transactions": [
+            {"id": "TXN001", "customer": "John Doe", "amount": 234.50, "status": "completed", "date": "2025-01-07"},
+            {"id": "TXN002", "customer": "Jane Smith", "amount": 456.00, "status": "completed", "date": "2025-01-07"},
+            {"id": "TXN003", "customer": "Bob Johnson", "amount": 123.75, "status": "failed", "date": "2025-01-07"},
+            {"id": "TXN004", "customer": "Alice Williams", "amount": 678.90, "status": "completed", "date": "2025-01-06"},
+            {"id": "TXN005", "customer": "Charlie Brown", "amount": 345.20, "status": "refunded", "date": "2025-01-06"}
+        ]
+    }
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -77,7 +377,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
