@@ -178,13 +178,26 @@ async def logout(request: Request):
     return {"message": "Logged out"}
 
 # API Config endpoints
+class APIConfigCreate(BaseModel):
+    name: str
+    base_url: str
+    endpoints: Dict[str, str]
+    headers: Optional[Dict[str, str]] = None
+
 @api_router.post("/api-configs")
-async def create_api_config(request: Request, config: APIConfig):
+async def create_api_config(request: Request, config_data: APIConfigCreate):
     user = await get_user_from_cookie(request)
     if not user:
         raise HTTPException(status_code=401, detail="Not authenticated")
     
-    config.user_id = user["user_id"]
+    config = APIConfig(
+        user_id=user["user_id"],
+        name=config_data.name,
+        base_url=config_data.base_url,
+        endpoints=config_data.endpoints,
+        headers=config_data.headers
+    )
+    
     doc = config.model_dump()
     doc["created_at"] = doc["created_at"].isoformat()
     
