@@ -72,6 +72,11 @@ class SyncLog(BaseModel):
     error_message: Optional[str] = None
     synced_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
+# Root endpoint
+@api_router.get("/")
+async def root():
+    return {"message": "BizData Dashboard API", "status": "online"}
+
 # Helper functions
 async def get_user_from_cookie(request: Request) -> Optional[Dict]:
     session_token = request.cookies.get("session_token")
