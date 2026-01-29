@@ -1,0 +1,220 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "E1_Obsidian_Terminal",
+      "archetype": "The Performance Pro (Archetype 2) x Swiss High-Contrast (Archetype 4)",
+      "vibe": "Precision, Wealth, Control, Clarity",
+      "quote": "Your business is a machine. This is the cockpit."
+    },
+    "theme_strategy": {
+      "mode": "dark",
+      "toggle_available": true,
+      "default_theme": "dark",
+      "reasoning": "Dark mode reduces eye strain for data-heavy tasks and conveys a premium, 'financial terminal' aesthetic suitable for high-value analytics."
+    },
+    "colors": {
+      "palette": {
+        "background": {
+          "default": "#050505",
+          "paper": "#0A0A0A",
+          "subtle": "#171717"
+        },
+        "primary": {
+          "default": "#22C55E",
+          "foreground": "#000000",
+          "hover": "#16A34A",
+          "description": "Electric Green for Growth/Profit/Success"
+        },
+        "secondary": {
+          "default": "#F43F5E",
+          "foreground": "#FFFFFF",
+          "description": "Rose Red for Refunds/Failed Orders/Alerts"
+        },
+        "accent": {
+          "default": "#3B82F6",
+          "foreground": "#FFFFFF",
+          "description": "Tech Blue for Integrations/API/Sync"
+        },
+        "neutral": {
+          "50": "#FAFAFA",
+          "100": "#F5F5F5",
+          "200": "#E5E5E5",
+          "300": "#D4D4D4",
+          "400": "#A3A3A3",
+          "500": "#737373",
+          "600": "#525252",
+          "700": "#404040",
+          "800": "#262626",
+          "900": "#171717",
+          "950": "#0A0A0A"
+        }
+      },
+      "semantic_tokens": {
+        "bg_app": "bg-neutral-950",
+        "bg_card": "bg-neutral-900/50",
+        "text_primary": "text-neutral-50",
+        "text_secondary": "text-neutral-400",
+        "border_subtle": "border-neutral-800",
+        "border_active": "border-neutral-700"
+      }
+    },
+    "typography": {
+      "fonts": {
+        "heading": {
+          "family": "Outfit, sans-serif",
+          "weights": ["500", "700"],
+          "usage": "Landing Page Headlines, Dashboard Section Titles"
+        },
+        "body": {
+          "family": "Manrope, sans-serif",
+          "weights": ["400", "500", "600"],
+          "usage": "General UI, Descriptions, Manual Text"
+        },
+        "mono": {
+          "family": "JetBrains Mono, monospace",
+          "weights": ["400", "500"],
+          "usage": "KPI Numbers, API Keys, JSON Data, Tables"
+        }
+      },
+      "scale": {
+        "h1": "text-5xl md:text-7xl font-bold tracking-tight",
+        "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+        "h3": "text-xl md:text-2xl font-medium",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed text-neutral-400",
+        "caption": "text-sm text-neutral-500 uppercase tracking-wider"
+      }
+    },
+    "layout": {
+      "spacing": {
+        "container_padding": "p-6 md:p-12",
+        "section_gap": "gap-8 md:gap-16",
+        "component_gap": "gap-4"
+      },
+      "grids": {
+        "dashboard": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-[minmax(180px,auto)]",
+        "landing": "grid grid-cols-1 md:grid-cols-12 gap-8"
+      },
+      "border_radius": {
+        "card": "rounded-xl",
+        "button": "rounded-md",
+        "input": "rounded-md"
+      }
+    },
+    "visual_enhancers": {
+      "glassmorphism": "backdrop-blur-xl bg-black/40 border border-white/10",
+      "neon_glow": "shadow-[0_0_20px_-5px_rgba(34,197,94,0.3)]",
+      "grid_background": "bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]",
+      "noise_texture": "opacity-20 mix-blend-overlay pointer-events-none fixed inset-0 z-50 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"
+    },
+    "motion": {
+      "transitions": "transition-all duration-300 ease-out",
+      "hover_lift": "hover:-translate-y-1 hover:shadow-lg",
+      "entrance": {
+        "initial": { "opacity": 0, "y": 20 },
+        "animate": { "opacity": 1, "y": 0 },
+        "transition": { "duration": 0.4 }
+      }
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": {
+        "url": "https://images.unsplash.com/photo-1761446812468-d88eef0d01da?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Dark modern office desk with computer",
+        "usage": "Landing Page Hero Background (with heavy overlay)"
+      },
+      "feature_logistics": {
+        "url": "https://images.unsplash.com/photo-1573552991725-c7b115591d04?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Warehouse logistics boxes",
+        "usage": "Features Section - Operations Tracking"
+      },
+      "social_proof": {
+        "url": "https://images.unsplash.com/photo-1758873271740-f1fd6c6f1524?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Business team analyzing data",
+        "usage": "Testimonials or 'Trusted By' section"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px, size 20px or 24px"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_15px_rgba(34,197,94,0.4)] font-medium px-6 py-2.5",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/90 font-medium px-6 py-2.5",
+      "outline": "border border-neutral-700 bg-transparent hover:bg-neutral-800 text-neutral-200"
+    },
+    "cards": {
+      "dashboard_widget": "bg-neutral-900/50 border border-neutral-800 hover:border-neutral-700 transition-colors p-6 flex flex-col justify-between h-full relative overflow-hidden group",
+      "feature_card": "bg-neutral-950 border border-neutral-800 p-8 hover:bg-neutral-900 transition-colors"
+    },
+    "inputs": {
+      "default": "bg-neutral-900 border-neutral-800 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-200 placeholder:text-neutral-600"
+    },
+    "charts": {
+      "library": "recharts",
+      "config": {
+        "grid": "stroke-neutral-800 stroke-dasharray-3-3",
+        "tooltip": "bg-neutral-900 border border-neutral-800 text-neutral-200 rounded-lg shadow-xl",
+        "colors": ["#22C55E", "#3B82F6", "#F43F5E", "#EAB308"]
+      }
+    }
+  },
+  "pages": {
+    "landing": {
+      "sections": [
+        "Hero (Value Prop + CTA + 3D/Image)",
+        "Problem/Solution (The Chaos of Spreadsheets vs The Clarity of Dashboard)",
+        "Features (Real-time Sync, Google Sheets Integration, API)",
+        "Live Demo Preview (Static Image or Interactive Component)",
+        "Pricing (Gumroad/Etsy Bundle)",
+        "Footer"
+      ]
+    },
+    "dashboard": {
+      "layout": "Sidebar Navigation + Top Bar + Main Content Area",
+      "widgets": [
+        "Total Sales (EUR) - Big Number + Trend Line",
+        "Total Orders - Bar Chart",
+        "Failed Orders - Alert Card (Red)",
+        "Refunds - Sparkline",
+        "Customer Satisfaction - Radial Bar or Gauge",
+        "Recent Transactions Table"
+      ]
+    },
+    "onboarding": {
+      "steps": [
+        "Welcome & Auth (Google OAuth)",
+        "Connect Sheet (Select or Create New)",
+        "Configure API (Endpoint Mapping)",
+        "Success/Dashboard Redirect"
+      ]
+    },
+    "docs": {
+      "structure": "Sidebar (Topics) + Main Content (Markdown Rendered)",
+      "topics": ["Getting Started", "API Setup", "Google Sheets Sync", "Troubleshooting"]
+    }
+  },
+  "instructions_to_main_agent": {
+    "setup": [
+      "Install 'lucide-react', 'recharts', 'framer-motion', 'clsx', 'tailwind-merge' if not present.",
+      "Ensure 'sonner' is installed for toasts.",
+      "Configure Tailwind colors in 'tailwind.config.js' to match the 'Obsidian' palette."
+    ],
+    "implementation_rules": [
+      "Use 'framer-motion' for all page transitions and widget entrances.",
+      "Ensure all charts are responsive (ResponsiveContainer).",
+      "Implement the 'User Manual' as a dedicated route '/docs' with a clean, readable layout.",
+      "For the 'API Configuration' page, use a code-editor style input for JSON payloads.",
+      "Use 'data-testid' on all interactive elements."
+    ],
+    "universal_guidelines": [
+      "Do not use gradients for backgrounds; use solid dark colors with subtle borders.",
+      "Use 'JetBrains Mono' for all financial data and API keys.",
+      "Ensure the Google OAuth button follows Google's branding guidelines but fits the dark theme (e.g., white button with standard logo).",
+      "The 'Connect to Google Sheets' flow must be seamless - use a step-by-step wizard."
+    ]
+  }
+}
