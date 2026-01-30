@@ -40,7 +40,7 @@ module.exports = {
   			ring: 'hsl(var(--ring))',
   			primary: {
   				DEFAULT: '#22C55E',
-  				foreground: '#000000',
+  				foreground: '#FFFFFF',
   				hover: '#16A34A'
   			},
   			secondary: {
