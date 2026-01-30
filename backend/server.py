@@ -182,6 +182,61 @@ async def logout(request: Request):
         await db.user_sessions.delete_one({"session_token": session_token})
     return {"message": "Logged out"}
 
+# Subscription endpoints
+@api_router.get("/subscription/status")
+async def get_subscription_status(request: Request):
+    user = await get_user_from_cookie(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    trial_started = user.get("trial_started_at")
+    if trial_started:
+        if isinstance(trial_started, str):
+            trial_started = datetime.fromisoformat(trial_started)
+        if trial_started.tzinfo is None:
+            trial_started = trial_started.replace(tzinfo=timezone.utc)
+        
+        days_since_trial = (datetime.now(timezone.utc) - trial_started).days
+        trial_days_left = max(0, 30 - days_since_trial)
+        trial_expired = days_since_trial >= 30
+    else:
+        trial_days_left = 30
+        trial_expired = False
+    
+    subscription_status = user.get("subscription_status", "trial")
+    
+    if subscription_status == "trial" and trial_expired:
+        subscription_status = "expired"
+    
+    return {
+        "status": subscription_status,
+        "trial_days_left": trial_days_left,
+        "trial_expired": trial_expired,
+        "payment_amount": 20.0,
+        "payment_url": "https://stripe.com/payment"
+    }
+
+@api_router.post("/subscription/activate")
+async def activate_subscription(request: Request):
+    user = await get_user_from_cookie(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    body = await request.json()
+    payment_confirmed = body.get("payment_confirmed", False)
+    
+    if payment_confirmed:
+        await db.users.update_one(
+            {"user_id": user["user_id"]},
+            {"$set": {
+                "subscription_status": "active",
+                "subscription_paid_at": datetime.now(timezone.utc).isoformat()
+            }}
+        )
+        return {"message": "Subscription activated", "status": "active"}
+    
+    raise HTTPException(status_code=400, detail="Payment not confirmed")
+
 # API Config endpoints
 class APIConfigCreate(BaseModel):
     name: str
