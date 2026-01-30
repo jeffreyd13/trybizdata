@@ -31,6 +31,9 @@ class User(BaseModel):
     email: str
     name: str
     picture: Optional[str] = None
+    subscription_status: str = "trial"
+    trial_started_at: Optional[datetime] = None
+    subscription_paid_at: Optional[datetime] = None
     created_at: datetime
 
 class UserSession(BaseModel):
