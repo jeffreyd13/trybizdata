@@ -146,6 +146,8 @@ async def create_session(request: Request):
             "email": data["email"],
             "name": data["name"],
             "picture": data.get("picture"),
+            "subscription_status": "trial",
+            "trial_started_at": datetime.now(timezone.utc).isoformat(),
             "created_at": datetime.now(timezone.utc).isoformat()
         }
         await db.users.insert_one(user_doc)
