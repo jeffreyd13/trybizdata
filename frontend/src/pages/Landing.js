@@ -277,7 +277,7 @@ export default function Landing() {
               </div>
               <div className="flex items-start">
                 <Check className="w-5 h-5 text-primary mr-2 mt-0.5 flex-shrink-0" />
-                <span>Priority support</span>
+                <span>Step-by-step guide</span>
               </div>
               <div className="flex items-start">
                 <Check className="w-5 h-5 text-primary mr-2 mt-0.5 flex-shrink-0" />
