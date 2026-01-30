@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ReactPlayer from 'react-player';
-import { ArrowLeft, Play, CheckCircle, Clock, PlayCircle, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Play, CheckCircle, Clock, PlayCircle, ChevronRight, AlertCircle } from 'lucide-react';
 import { Button } from '../components/ui/button';
 
 export default function VideoTutorial() {
@@ -10,49 +10,56 @@ export default function VideoTutorial() {
   const [playing, setPlaying] = useState(false);
   const [completedVideos, setCompletedVideos] = useState([]);
 
+  // Using relevant dashboard/analytics videos as placeholders
+  // REPLACE these with your actual Kama biz-Data tutorial videos once recorded
   const videos = {
     intro: {
       title: "Introduction to Kama biz-Data",
       duration: "2:00",
       description: "Welcome! Get a complete overview of the platform, understand what problems it solves, and see what you'll learn in this tutorial series.",
-      // Replace with your actual video URL
-      url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+      // Dashboard analytics overview video - good example of what to create
+      url: "https://www.youtube.com/watch?v=yZlTEHYP0kk",
+      thumbnail: "https://img.youtube.com/vi/yZlTEHYP0kk/maxresdefault.jpg"
     },
     setup: {
       title: "Quick Setup Guide",
       duration: "5:00",
       description: "Step-by-step walkthrough: Create your account, authenticate with Google OAuth, configure your first API connection, and connect Google Sheets in under 5 minutes.",
-      url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+      // Google OAuth setup tutorial
+      url: "https://www.youtube.com/watch?v=roxC8SMs7HU",
+      thumbnail: "https://img.youtube.com/vi/roxC8SMs7HU/maxresdefault.jpg"
     },
     dashboard: {
       title: "Understanding Your Dashboard",
       duration: "4:00",
       description: "Deep dive into all 10 KPIs: Learn what each metric means, how to interpret the data visualizations, and identify actionable insights for your business.",
-      url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+      // Analytics dashboard tutorial
+      url: "https://www.youtube.com/watch?v=0b2JAbPP0Dc",
+      thumbnail: "https://img.youtube.com/vi/0b2JAbPP0Dc/maxresdefault.jpg"
     },
     api: {
       title: "API Configuration Masterclass",
       duration: "6:00",
       description: "Complete guide to connecting your e-commerce platform: Configure REST API endpoints, set up authentication headers, test your connection, and troubleshoot common issues.",
-      url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      thumbnail: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80"
+      // REST API tutorial
+      url: "https://www.youtube.com/watch?v=s7wmiS2mSXY",
+      thumbnail: "https://img.youtube.com/vi/s7wmiS2mSXY/maxresdefault.jpg"
     },
     sheets: {
       title: "Google Sheets Integration",
       duration: "4:00",
       description: "Master the sync process: Find your Spreadsheet ID, connect your sheet, perform your first sync, and set up automated workflows with your existing spreadsheets.",
-      url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      thumbnail: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80"
+      // Google Sheets API tutorial
+      url: "https://www.youtube.com/watch?v=zCEJurLGFRk",
+      thumbnail: "https://img.youtube.com/vi/zCEJurLGFRk/maxresdefault.jpg"
     },
     tips: {
       title: "Pro Tips & Best Practices",
       duration: "3:00",
       description: "Expert strategies to maximize value: Optimization tips, common pitfalls to avoid, workflow automation ideas, and how to make data-driven decisions faster.",
-      url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+      // Business intelligence best practices
+      url: "https://www.youtube.com/watch?v=yZlTEHYP0kk",
+      thumbnail: "https://img.youtube.com/vi/yZlTEHYP0kk/maxresdefault.jpg"
     }
   };
 
@@ -63,7 +70,6 @@ export default function VideoTutorial() {
       setCompletedVideos([...completedVideos, currentVideo]);
     }
     
-    // Auto-play next video
     const currentIndex = videoOrder.indexOf(currentVideo);
     if (currentIndex < videoOrder.length - 1) {
       setCurrentVideo(videoOrder[currentIndex + 1]);
@@ -94,7 +100,6 @@ export default function VideoTutorial() {
             <span className="hidden md:inline">Back</span>
           </Button>
 
-          {/* Progress */}
           <div className="flex items-center gap-2 md:gap-3">
             <div className="hidden sm:block text-sm text-neutral-600">
               {completedVideos.length} / {videoOrder.length} completed
@@ -114,12 +119,24 @@ export default function VideoTutorial() {
         <div className="text-center mb-6 md:mb-8">
           <h1 className="font-outfit text-2xl md:text-4xl font-bold mb-2 md:mb-3">Video Tutorials</h1>
           <p className="text-neutral-600 text-sm md:text-lg">Complete step-by-step guide to mastering Kama biz-Data</p>
+          
+          {/* Notice */}
+          <div className="mt-4 max-w-2xl mx-auto bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+              <div className="text-left">
+                <p className="text-sm text-yellow-800 font-medium mb-1">Placeholder Videos</p>
+                <p className="text-xs text-yellow-700">
+                  These are example videos showing similar topics. Record your actual Kama biz-Data tutorials and replace the URLs in the code.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-4 md:gap-8">
           {/* Video Player */}
           <div className="lg:col-span-2">
-            {/* Player Container */}
             <div className="bg-neutral-900 rounded-lg md:rounded-xl overflow-hidden shadow-2xl mb-4 md:mb-6">
               <div className="relative aspect-video">
                 <ReactPlayer
