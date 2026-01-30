@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { BarChart3, TrendingUp, Zap, Shield, Database, Rocket, Check, Eye, DollarSign, Users } from 'lucide-react';
+import { BarChart3, TrendingUp, Zap, Shield, Database, Rocket, Check, Eye, DollarSign, Users, Package, AlertCircle, RefreshCw, Star } from 'lucide-react';
 import { Button } from '../components/ui/button';
 
 export default function Landing() {
