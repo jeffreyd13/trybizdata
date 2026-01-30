@@ -24,7 +24,6 @@ function AppRouter() {
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/docs" element={<Docs />} />
-      <Route path="/video-tutorial" element={<VideoTutorial />} />
       <Route path="/auth/callback" element={<AuthCallback />} />
       <Route 
         path="/dashboard" 
