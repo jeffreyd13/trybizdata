@@ -34,6 +34,14 @@ function AppRouter() {
         } 
       />
       <Route 
+        path="/subscription" 
+        element={
+          <ProtectedRoute>
+            <Subscription />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
         path="/api-config" 
         element={
           <ProtectedRoute>
