@@ -427,6 +427,12 @@ async def get_dashboard_stats(request: Request):
         "failed_orders": 23,
         "refunds": 12,
         "customer_satisfaction": 4.7,
+        "revenue_per_product": 67.95,
+        "gross_margin": 42.5,
+        "contribution_margin_per_order": 28.50,
+        "returning_customers": 645,
+        "new_customers": 1202,
+        "revenue_per_visitor": 15.75,
         "sales_trend": [
             {"date": "2025-01-01", "amount": 12500},
             {"date": "2025-01-02", "amount": 15000},
@@ -435,6 +441,12 @@ async def get_dashboard_stats(request: Request):
             {"date": "2025-01-05", "amount": 16500},
             {"date": "2025-01-06", "amount": 18000},
             {"date": "2025-01-07", "amount": 20000}
+        ],
+        "revenue_by_product": [
+            {"product": "Product A", "revenue": 45000},
+            {"product": "Product B", "revenue": 35000},
+            {"product": "Product C", "revenue": 25000},
+            {"product": "Product D", "revenue": 20430}
         ],
         "recent_transactions": [
             {"id": "TXN001", "customer": "John Doe", "amount": 234.50, "status": "completed", "date": "2025-01-07"},
