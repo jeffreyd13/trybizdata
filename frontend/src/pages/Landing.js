@@ -43,7 +43,7 @@ export default function Landing() {
                 data-testid="view-docs-btn"
                 className="border-2 border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-700 px-8 py-6 text-lg rounded-md w-full sm:w-auto"
               >
-                View Documentation
+                Read Documentation
               </Button>
             </div>
             <p className="text-sm text-neutral-500 mt-6">
