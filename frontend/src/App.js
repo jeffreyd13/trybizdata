@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard';
 import APIConfig from './pages/APIConfig';
 import SheetsSetup from './pages/SheetsSetup';
 import Docs from './pages/Docs';
+import Subscription from './pages/Subscription';
 import AuthCallback from './components/AuthCallback';
 import ProtectedRoute from './components/ProtectedRoute';
 import './App.css';
