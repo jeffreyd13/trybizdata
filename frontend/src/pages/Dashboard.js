@@ -72,7 +72,7 @@ export default function Dashboard({ user }) {
       <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/80 backdrop-blur-xl">
         <div className="px-4 md:px-6 py-3 md:py-4 flex items-center justify-between">
           <div>
-            <h1 className="font-outfit text-xl md:text-2xl font-bold text-primary">Kama biz-Data</h1>
+            <h1 className="font-outfit text-xl md:text-2xl font-bold text-primary">trybizdata</h1>
             <p className="text-xs md:text-sm text-neutral-500 hidden sm:block">Real-time e-commerce intelligence</p>
           </div>
           
