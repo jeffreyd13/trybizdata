@@ -306,7 +306,7 @@ export default function Landing() {
             Ready to Make Better Decisions?
           </h2>
           <p className="text-neutral-300 mb-8 text-lg">
-            Join e-commerce businesses using Kama biz-Data to track their metrics and grow faster.
+            Join e-commerce businesses using trybizdata to track their metrics and grow faster.
           </p>
           <Button 
             onClick={() => navigate('/login')}
