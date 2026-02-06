@@ -9,7 +9,7 @@ trybizdata is a comprehensive CRM solution for e-commerce businesses that provid
 ## Video Tutorial Script (10-Minute Walkthrough)
 
 ### Introduction (0:00 - 0:30)
-"Welcome to BizData Dashboard! In this 10-minute tutorial, I'll show you how to set up and use your complete e-commerce analytics solution. By the end, you'll be tracking sales, orders, and customer satisfaction in real-time with automatic Google Sheets sync."
+"Welcome to trybizdata! In this 10-minute tutorial, I'll show you how to set up and use your complete e-commerce analytics solution. By the end, you'll be tracking sales, orders, and customer satisfaction in real-time with automatic Google Sheets sync."
 
 ### Part 1: Getting Started (0:30 - 2:00)
 "Let's begin by signing in. Click 'Get Started' on the landing page, then 'Continue with Google'. This uses secure OAuth authentication - your credentials stay with Google, never with us.
@@ -87,7 +87,7 @@ The sidebar lets you jump to any section quickly."
 ### Quick Start (5 Minutes)
 
 #### 1. Initial Authentication
-1. Navigate to the BizData Dashboard URL
+1. Navigate to the trybizdata URL
 2. Click "Get Started" on the landing page
 3. Click "Continue with Google"
 4. Grant necessary permissions
@@ -439,7 +439,7 @@ A: Daily sync is recommended for accurate reporting without overwhelming your sh
 
 ## Conclusion
 
-BizData Dashboard transforms complex e-commerce data into actionable insights. With real-time KPI tracking and seamless Google Sheets integration, you can make informed business decisions faster than ever.
+trybizdata transforms complex e-commerce data into actionable insights. With real-time KPI tracking and seamless Google Sheets integration, you can make informed business decisions faster than ever.
 
 **Ready to get started? Log in and configure your first API!**
 
