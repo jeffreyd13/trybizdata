@@ -12,7 +12,7 @@ export default function Login() {
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-white to-accent/5 text-neutral-900 flex items-center justify-center px-6">
       <div className="relative z-10 max-w-md w-full bg-white border-2 border-neutral-200 rounded-xl p-8 shadow-xl">
         <div className="text-center mb-8">
-          <h1 className="font-outfit text-3xl font-bold text-primary mb-2">Kama biz-Data</h1>
+          <h1 className="font-outfit text-3xl font-bold text-primary mb-2">trybizdata</h1>
           <p className="text-neutral-600">Sign in with Google to access your dashboard</p>
         </div>
 
