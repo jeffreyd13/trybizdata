@@ -1,8 +1,8 @@
-# BizData Dashboard - Complete User Manual
+# trybizdata - Complete User Manual
 
 ## Product Overview
 
-BizData Dashboard is a comprehensive CRM solution for e-commerce businesses that provides real-time KPI tracking with seamless Google Sheets integration. Transform chaotic spreadsheets into crystal-clear dashboards with automated data sync.
+trybizdata is a comprehensive CRM solution for e-commerce businesses that provides real-time KPI tracking with seamless Google Sheets integration. Transform chaotic spreadsheets into crystal-clear dashboards with automated data sync.
 
 ---
 
