@@ -150,7 +150,7 @@ export default function Docs() {
                   <div className="flex-1">
                     <h3 className="font-semibold mb-2">Visit the Landing Page</h3>
                     <p className="text-sm text-neutral-600 mb-3">
-                      Go to Kama biz-Data homepage and click <strong>"Start Free Trial"</strong> or <strong>"Get Started"</strong>
+                      Go to trybizdata homepage and click <strong>"Start Free Trial"</strong> or <strong>"Get Started"</strong>
                     </p>
                   </div>
                 </div>
