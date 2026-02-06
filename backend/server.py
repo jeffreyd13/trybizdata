@@ -78,7 +78,7 @@ class SyncLog(BaseModel):
 # Root endpoint
 @api_router.get("/")
 async def root():
-    return {"message": "BizData Dashboard API", "status": "online"}
+    return {"message": "trybizdata API", "status": "online"}
 
 # Helper functions
 async def get_user_from_cookie(request: Request) -> Optional[Dict]:
