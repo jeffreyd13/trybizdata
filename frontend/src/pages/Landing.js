@@ -28,7 +28,7 @@ export default function Landing() {
               <span className="text-primary">Profitable Decisions</span>
             </h1>
             <p className="text-lg md:text-xl text-neutral-600 max-w-3xl mx-auto mb-8 leading-relaxed">
-              Kama biz-Data gives you real-time visibility into your e-commerce metrics. Track 10 essential KPIs, sync with Google Sheets, and make data-driven decisions that grow your business.
+              trybizdata gives you real-time visibility into your e-commerce metrics. Track 10 essential KPIs, sync with Google Sheets, and make data-driven decisions that grow your business.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button 
