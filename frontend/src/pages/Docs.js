@@ -87,7 +87,7 @@ export default function Docs() {
         <main className="flex-1 px-4 md:px-8 lg:px-12 py-8 md:py-12 max-w-4xl">
           {/* Header */}
           <div className="mb-8 md:mb-12">
-            <h1 className="font-outfit text-3xl md:text-5xl font-bold mb-4">Getting Started with Kama biz-Data</h1>
+            <h1 className="font-outfit text-3xl md:text-5xl font-bold mb-4">Getting Started with trybizdata</h1>
             <p className="text-neutral-600 text-base md:text-lg">
               Follow this simple 4-step guide to set up your e-commerce dashboard in under 10 minutes.
             </p>
