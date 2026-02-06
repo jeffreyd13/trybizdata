@@ -60,7 +60,7 @@ export default function Subscription({ user }) {
             <Check className="w-8 h-8 text-primary" />
           </div>
           <h2 className="font-outfit text-2xl font-bold mb-2">Subscription Active</h2>
-          <p className="text-neutral-600 mb-6">You have lifetime access to Kama biz-Data!</p>
+          <p className="text-neutral-600 mb-6">You have lifetime access to trybizdata!</p>
           <Button
             onClick={() => navigate('/dashboard')}
             className="w-full bg-primary text-white hover:bg-primary/90 px-6 py-3 rounded-md"
