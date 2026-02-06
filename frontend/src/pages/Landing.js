@@ -324,7 +324,7 @@ export default function Landing() {
       {/* Footer */}
       <footer className="py-8 px-4 border-t border-neutral-200 bg-white">
         <div className="max-w-7xl mx-auto text-center text-neutral-500 text-sm">
-          <p>© 2025 Kama biz-Data. All rights reserved.</p>
+          <p>© 2025 trybizdata. All rights reserved.</p>
         </div>
       </footer>
     </div>
