@@ -25,6 +25,12 @@
 
 * {
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
 }
 
 body {
@@ -34,6 +40,7 @@ body {
     -moz-osx-font-smoothing: grayscale;
     background-color: #FFFFFF;
     color: #0A0A0A;
+    overflow-x: hidden;
 }
 
 code {
