@@ -74,33 +74,30 @@ export default function SheetsSetup({ user }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-neutral-50">
-      {/* Grid Background */}
-      <div className="fixed inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-
-      <div className="relative z-10 p-6 md:p-12">
+    <div className="min-h-screen bg-white text-neutral-900">
+      <div className="p-4 md:p-6 lg:p-12">
         <div className="max-w-4xl mx-auto">
           <Button
             onClick={() => navigate('/dashboard')}
             data-testid="back-btn"
-            className="mb-6 border border-neutral-700 bg-transparent hover:bg-neutral-800 text-neutral-200 px-4 py-2 rounded-md"
+            className="mb-4 md:mb-6 border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-700 px-3 py-2 md:px-4 rounded-md text-sm md:text-base"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Dashboard
           </Button>
 
-          <div className="bg-neutral-900/50 border border-neutral-800 rounded-xl p-8">
-            <div className="flex items-center justify-between mb-8">
+          <div className="bg-white border-2 border-neutral-200 rounded-xl p-4 md:p-6 lg:p-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 md:mb-8">
               <div>
-                <h1 className="font-outfit text-3xl font-bold mb-2">Google Sheets</h1>
-                <p className="text-neutral-400">Connect and sync your data with Google Sheets</p>
+                <h1 className="font-outfit text-2xl md:text-3xl font-bold mb-1 md:mb-2">Google Sheets</h1>
+                <p className="text-neutral-600 text-sm md:text-base">Connect and sync your data with Google Sheets</p>
               </div>
               
               {!showConnectForm && (
                 <Button
                   onClick={() => setShowConnectForm(true)}
                   data-testid="new-connection-btn"
-                  className="bg-primary text-black hover:bg-primary/90 shadow-[0_0_15px_rgba(34,197,94,0.4)] font-medium px-6 py-2 rounded-md"
+                  className="w-full sm:w-auto bg-primary text-white hover:bg-primary/90 shadow-lg font-medium px-6 py-3 rounded-md"
                 >
                   <Database className="w-4 h-4 mr-2" />
                   New Connection
@@ -110,18 +107,18 @@ export default function SheetsSetup({ user }) {
 
             {/* Connect Form */}
             {showConnectForm && (
-              <div className="mb-8 p-6 bg-neutral-950 border border-neutral-800 rounded-lg">
-                <h2 className="font-outfit text-xl font-medium mb-4">Connect New Sheet</h2>
+              <div className="mb-6 md:mb-8 p-4 md:p-6 bg-neutral-50 border border-neutral-200 rounded-lg">
+                <h2 className="font-outfit text-lg md:text-xl font-medium mb-4">Connect New Sheet</h2>
                 
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium mb-2">Spreadsheet ID</label>
+                    <label className="block text-sm font-medium mb-2 text-neutral-700">Spreadsheet ID</label>
                     <Input
                       value={formData.spreadsheet_id}
                       onChange={(e) => setFormData({ ...formData, spreadsheet_id: e.target.value })}
                       placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"
                       data-testid="spreadsheet-id-input"
-                      className="bg-neutral-900 border-neutral-800 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-200 placeholder:text-neutral-600 font-mono text-sm"
+                      className="bg-white border-neutral-300 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-900 placeholder:text-neutral-400 font-mono text-xs md:text-sm"
                     />
                     <p className="text-xs text-neutral-500 mt-1">
                       Found in the URL: docs.google.com/spreadsheets/d/<strong>SPREADSHEET_ID</strong>/edit
@@ -129,32 +126,32 @@ export default function SheetsSetup({ user }) {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2">Spreadsheet Name</label>
+                    <label className="block text-sm font-medium mb-2 text-neutral-700">Spreadsheet Name</label>
                     <Input
                       value={formData.spreadsheet_name}
                       onChange={(e) => setFormData({ ...formData, spreadsheet_name: e.target.value })}
                       placeholder="Sales Data 2025"
                       data-testid="spreadsheet-name-input"
-                      className="bg-neutral-900 border-neutral-800 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-200 placeholder:text-neutral-600"
+                      className="bg-white border-neutral-300 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-900 placeholder:text-neutral-400"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2">Sheet Name</label>
+                    <label className="block text-sm font-medium mb-2 text-neutral-700">Sheet Name</label>
                     <Input
                       value={formData.sheet_name}
                       onChange={(e) => setFormData({ ...formData, sheet_name: e.target.value })}
                       placeholder="Sheet1"
                       data-testid="sheet-name-input"
-                      className="bg-neutral-900 border-neutral-800 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-200 placeholder:text-neutral-600"
+                      className="bg-white border-neutral-300 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-900 placeholder:text-neutral-400"
                     />
                   </div>
 
-                  <div className="flex gap-3">
+                  <div className="flex flex-col sm:flex-row gap-3">
                     <Button
                       onClick={handleConnectSheet}
                       data-testid="connect-sheet-btn"
-                      className="bg-primary text-black hover:bg-primary/90 font-medium px-6 py-2 rounded-md"
+                      className="w-full sm:w-auto bg-primary text-white hover:bg-primary/90 font-medium px-6 py-3 rounded-md"
                     >
                       <CheckCircle className="w-4 h-4 mr-2" />
                       Connect
@@ -162,7 +159,7 @@ export default function SheetsSetup({ user }) {
                     <Button
                       onClick={() => setShowConnectForm(false)}
                       data-testid="cancel-btn"
-                      className="border border-neutral-700 bg-transparent hover:bg-neutral-800 text-neutral-200 px-6 py-2 rounded-md"
+                      className="w-full sm:w-auto border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-700 px-6 py-3 rounded-md"
                     >
                       Cancel
                     </Button>
@@ -173,35 +170,35 @@ export default function SheetsSetup({ user }) {
 
             {/* Connections List */}
             <div>
-              <h2 className="font-outfit text-xl font-medium mb-4">Connected Sheets</h2>
+              <h2 className="font-outfit text-lg md:text-xl font-medium mb-4">Connected Sheets</h2>
               
               {loading ? (
-                <div className="text-neutral-400">Loading...</div>
+                <div className="text-neutral-600">Loading...</div>
               ) : connections.length === 0 ? (
-                <div className="text-neutral-400 text-center py-12 border border-neutral-800 rounded-lg">
-                  <Database className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                <div className="text-neutral-500 text-center py-8 md:py-12 border-2 border-dashed border-neutral-200 rounded-lg">
+                  <Database className="w-10 h-10 md:w-12 md:h-12 mx-auto mb-3 opacity-50" />
                   <p>No sheets connected yet</p>
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="space-y-3 md:space-y-4">
                   {connections.map((conn) => (
                     <div
                       key={conn.connection_id}
-                      className="bg-neutral-950 border border-neutral-800 p-6 rounded-lg"
+                      className="bg-neutral-50 border border-neutral-200 p-4 md:p-6 rounded-lg"
                       data-testid={`connection-item-${conn.connection_id}`}
                     >
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <div className="font-medium text-lg mb-1">{conn.spreadsheet_name}</div>
-                          <div className="text-sm text-neutral-400 mb-2">Sheet: {conn.sheet_name}</div>
-                          <div className="text-xs text-neutral-500 font-mono">ID: {conn.spreadsheet_id}</div>
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                          <div className="font-medium text-base md:text-lg mb-1 truncate">{conn.spreadsheet_name}</div>
+                          <div className="text-sm text-neutral-500 mb-2">Sheet: {conn.sheet_name}</div>
+                          <div className="text-xs text-neutral-400 font-mono truncate">ID: {conn.spreadsheet_id}</div>
                         </div>
                         
                         <Button
                           onClick={() => handleSync(conn.connection_id)}
                           disabled={syncing}
                           data-testid={`sync-btn-${conn.connection_id}`}
-                          className="bg-accent text-white hover:bg-accent/90 font-medium px-6 py-2 rounded-md"
+                          className="w-full sm:w-auto bg-accent text-white hover:bg-accent/90 font-medium px-6 py-3 rounded-md"
                         >
                           <RefreshCw className={`w-4 h-4 mr-2 ${syncing ? 'animate-spin' : ''}`} />
                           {syncing ? 'Syncing...' : 'Sync Now'}
@@ -214,8 +211,8 @@ export default function SheetsSetup({ user }) {
             </div>
 
             {/* Info Box */}
-            <div className="mt-8 p-4 bg-accent/10 border border-accent/20 rounded-lg">
-              <p className="text-sm text-neutral-300">
+            <div className="mt-6 md:mt-8 p-3 md:p-4 bg-primary/5 border border-primary/20 rounded-lg">
+              <p className="text-xs md:text-sm text-neutral-700">
                 <strong>Note:</strong> Make sure your Google Sheet is shared with the service account email, 
                 or use OAuth to grant access. The sync will push your dashboard KPIs to the specified sheet.
               </p>

@@ -70,51 +70,48 @@ export default function APIConfig({ user }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-neutral-50">
-      {/* Grid Background */}
-      <div className="fixed inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-
-      <div className="relative z-10 p-6 md:p-12">
+    <div className="min-h-screen bg-white text-neutral-900">
+      <div className="p-4 md:p-6 lg:p-12">
         <div className="max-w-4xl mx-auto">
           <Button
             onClick={() => navigate('/dashboard')}
             data-testid="back-btn"
-            className="mb-6 border border-neutral-700 bg-transparent hover:bg-neutral-800 text-neutral-200 px-4 py-2 rounded-md"
+            className="mb-4 md:mb-6 border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-700 px-3 py-2 md:px-4 rounded-md text-sm md:text-base"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Dashboard
           </Button>
 
-          <div className="bg-neutral-900/50 border border-neutral-800 rounded-xl p-8">
-            <h1 className="font-outfit text-3xl font-bold mb-2">API Configuration</h1>
-            <p className="text-neutral-400 mb-8">Configure your REST API endpoints for data sync</p>
+          <div className="bg-white border-2 border-neutral-200 rounded-xl p-4 md:p-6 lg:p-8">
+            <h1 className="font-outfit text-2xl md:text-3xl font-bold mb-2">API Configuration</h1>
+            <p className="text-neutral-600 mb-6 md:mb-8 text-sm md:text-base">Configure your REST API endpoints for data sync</p>
 
-            <div className="space-y-6 mb-8">
+            <div className="space-y-4 md:space-y-6 mb-6 md:mb-8">
               <div>
-                <label className="block text-sm font-medium mb-2">Configuration Name</label>
+                <label className="block text-sm font-medium mb-2 text-neutral-700">Configuration Name</label>
                 <Input
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="My E-commerce API"
                   data-testid="config-name-input"
-                  className="bg-neutral-900 border-neutral-800 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-200 placeholder:text-neutral-600"
+                  className="bg-white border-neutral-300 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-900 placeholder:text-neutral-400"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2">Base URL</label>
+                <label className="block text-sm font-medium mb-2 text-neutral-700">Base URL</label>
                 <Input
                   value={formData.base_url}
                   onChange={(e) => setFormData({ ...formData, base_url: e.target.value })}
                   placeholder="https://api.mystore.com"
                   data-testid="base-url-input"
-                  className="bg-neutral-900 border-neutral-800 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-200 placeholder:text-neutral-600"
+                  className="bg-white border-neutral-300 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-900 placeholder:text-neutral-400"
                 />
               </div>
 
-              <div className="grid md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-medium mb-2">Sales Endpoint</label>
+                  <label className="block text-sm font-medium mb-2 text-neutral-700">Sales Endpoint</label>
                   <Input
                     value={formData.endpoints.sales}
                     onChange={(e) => setFormData({
@@ -123,12 +120,12 @@ export default function APIConfig({ user }) {
                     })}
                     placeholder="/sales"
                     data-testid="sales-endpoint-input"
-                    className="bg-neutral-900 border-neutral-800 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-200 placeholder:text-neutral-600 font-mono text-sm"
+                    className="bg-white border-neutral-300 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-900 placeholder:text-neutral-400 font-mono text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Orders Endpoint</label>
+                  <label className="block text-sm font-medium mb-2 text-neutral-700">Orders Endpoint</label>
                   <Input
                     value={formData.endpoints.orders}
                     onChange={(e) => setFormData({
@@ -137,12 +134,12 @@ export default function APIConfig({ user }) {
                     })}
                     placeholder="/orders"
                     data-testid="orders-endpoint-input"
-                    className="bg-neutral-900 border-neutral-800 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-200 placeholder:text-neutral-600 font-mono text-sm"
+                    className="bg-white border-neutral-300 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-900 placeholder:text-neutral-400 font-mono text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Customers Endpoint</label>
+                  <label className="block text-sm font-medium mb-2 text-neutral-700">Customers Endpoint</label>
                   <Input
                     value={formData.endpoints.customers}
                     onChange={(e) => setFormData({
@@ -151,7 +148,7 @@ export default function APIConfig({ user }) {
                     })}
                     placeholder="/customers"
                     data-testid="customers-endpoint-input"
-                    className="bg-neutral-900 border-neutral-800 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-200 placeholder:text-neutral-600 font-mono text-sm"
+                    className="bg-white border-neutral-300 focus:ring-2 focus:ring-primary/50 focus:border-primary text-neutral-900 placeholder:text-neutral-400 font-mono text-sm"
                   />
                 </div>
               </div>
@@ -159,7 +156,7 @@ export default function APIConfig({ user }) {
               <Button
                 onClick={handleSaveConfig}
                 data-testid="save-config-btn"
-                className="bg-primary text-black hover:bg-primary/90 shadow-[0_0_15px_rgba(34,197,94,0.4)] font-medium px-6 py-2 rounded-md"
+                className="w-full md:w-auto bg-primary text-white hover:bg-primary/90 shadow-lg font-medium px-6 py-3 rounded-md"
               >
                 <Save className="w-4 h-4 mr-2" />
                 Save Configuration
@@ -167,31 +164,32 @@ export default function APIConfig({ user }) {
             </div>
 
             {/* Saved Configs */}
-            <div className="border-t border-neutral-800 pt-8">
-              <h2 className="font-outfit text-xl font-medium mb-4">Saved Configurations</h2>
+            <div className="border-t border-neutral-200 pt-6 md:pt-8">
+              <h2 className="font-outfit text-lg md:text-xl font-medium mb-4">Saved Configurations</h2>
               
               {loading ? (
-                <div className="text-neutral-400">Loading...</div>
+                <div className="text-neutral-600">Loading...</div>
               ) : configs.length === 0 ? (
-                <div className="text-neutral-400 text-center py-8">No configurations yet</div>
+                <div className="text-neutral-500 text-center py-8 border-2 border-dashed border-neutral-200 rounded-lg">No configurations yet</div>
               ) : (
-                <div className="space-y-4">
+                <div className="space-y-3 md:space-y-4">
                   {configs.map((config) => (
                     <div
                       key={config.config_id}
-                      className="bg-neutral-950 border border-neutral-800 p-4 rounded-lg flex items-center justify-between"
+                      className="bg-neutral-50 border border-neutral-200 p-3 md:p-4 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       data-testid={`config-item-${config.config_id}`}
                     >
-                      <div>
-                        <div className="font-medium">{config.name}</div>
-                        <div className="text-sm text-neutral-400 font-mono">{config.base_url}</div>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-medium text-neutral-900 truncate">{config.name}</div>
+                        <div className="text-sm text-neutral-500 font-mono truncate">{config.base_url}</div>
                       </div>
                       <Button
                         onClick={() => handleDeleteConfig(config.config_id)}
                         data-testid={`delete-config-${config.config_id}`}
-                        className="border border-secondary bg-transparent hover:bg-secondary/20 text-secondary px-4 py-2 rounded-md"
+                        className="border border-secondary bg-white hover:bg-secondary/10 text-secondary px-4 py-2 rounded-md w-full sm:w-auto"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-4 h-4 mr-2 sm:mr-0" />
+                        <span className="sm:hidden">Delete</span>
                       </Button>
                     </div>
                   ))}
