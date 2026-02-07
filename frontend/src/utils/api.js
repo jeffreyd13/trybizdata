@@ -11,4 +11,13 @@ const api = axios.create({
   },
 });
 
+// Add request interceptor to include token from localStorage (mobile fallback)
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('session_token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 export default api;
