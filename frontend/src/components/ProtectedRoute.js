@@ -27,8 +27,8 @@ export default function ProtectedRoute({ children }) {
 
   if (isAuthenticated === null) {
     return (
-      <div className="min-h-screen bg-[#050505] flex items-center justify-center">
-        <div className="text-neutral-400">Loading...</div>
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-neutral-600">Loading...</div>
       </div>
     );
   }
