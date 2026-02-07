@@ -25,7 +25,10 @@ export default function AuthCallback() {
 
         const response = await api.post('/auth/session', { session_id: sessionId });
         
-        document.cookie = `session_token=${response.data.session_token}; path=/; max-age=604800; secure; samesite=none`;
+        // Set cookie with proper attributes for cross-domain compatibility
+        const isSecure = window.location.protocol === 'https:';
+        const cookieString = `session_token=${response.data.session_token}; path=/; max-age=604800${isSecure ? '; secure; samesite=lax' : ''}`;
+        document.cookie = cookieString;
 
         navigate('/dashboard', { state: { user: response.data.user }, replace: true });
       } catch (error) {
