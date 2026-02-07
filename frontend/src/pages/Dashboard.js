@@ -47,9 +47,13 @@ export default function Dashboard({ user }) {
     try {
       await api.post('/auth/logout');
       document.cookie = 'session_token=; path=/; max-age=0';
+      localStorage.removeItem('session_token');
       navigate('/login');
     } catch (error) {
       console.error('Logout failed:', error);
+      // Still clear local storage on error
+      localStorage.removeItem('session_token');
+      navigate('/login');
     }
   };
 
