@@ -25,10 +25,14 @@ export default function AuthCallback() {
 
         const response = await api.post('/auth/session', { session_id: sessionId });
         
-        // Set cookie with proper attributes for cross-domain compatibility
-        const isSecure = window.location.protocol === 'https:';
-        const cookieString = `session_token=${response.data.session_token}; path=/; max-age=604800${isSecure ? '; secure; samesite=lax' : ''}`;
-        document.cookie = cookieString;
+        // Store token in both cookie and localStorage for mobile compatibility
+        const token = response.data.session_token;
+        
+        // Set cookie - simplified for better mobile support
+        document.cookie = `session_token=${token}; path=/; max-age=604800; secure; samesite=strict`;
+        
+        // Also store in localStorage as fallback for mobile browsers
+        localStorage.setItem('session_token', token);
 
         navigate('/dashboard', { state: { user: response.data.user }, replace: true });
       } catch (error) {
