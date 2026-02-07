@@ -41,8 +41,8 @@ export default function AuthCallback() {
   }, [location, navigate]);
 
   return (
-    <div className="min-h-screen bg-[#050505] flex items-center justify-center">
-      <div className="text-neutral-400">Authenticating...</div>
+    <div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="text-neutral-600">Authenticating...</div>
     </div>
   );
 }
