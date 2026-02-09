@@ -404,7 +404,7 @@ export default function Dashboard({ user }) {
               <div className="text-xs text-neutral-500 uppercase tracking-wider">Refunds</div>
             </motion.div>
 
-            {/* Projected Total Sales (Year) with Progress - Replacing Customer Satisfaction */}
+            {/* Projected Total Sales (Year) - Simplified card, gauge moved to charts section */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -419,17 +419,7 @@ export default function Dashboard({ user }) {
               <div className="font-mono text-2xl md:text-3xl font-medium text-primary mb-1">
                 €{stats?.projected_total_sales_year?.toLocaleString() || '0'}
               </div>
-              <div className="text-xs text-neutral-500 uppercase tracking-wider mb-2">Projected (Year)</div>
-              {/* Progress Bar */}
-              <div className="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
-                <div 
-                  className="h-full bg-primary rounded-full transition-all duration-500"
-                  style={{ width: `${projectedProgress}%` }}
-                />
-              </div>
-              <div className="mt-1 text-xs text-neutral-400">
-                €{stats?.total_sales?.toLocaleString() || '0'} achieved
-              </div>
+              <div className="text-xs text-neutral-500 uppercase tracking-wider">Projected (Year)</div>
             </motion.div>
 
             {/* New Metrics */}
