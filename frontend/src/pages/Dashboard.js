@@ -404,22 +404,23 @@ export default function Dashboard({ user }) {
               <div className="text-xs text-neutral-500 uppercase tracking-wider">Refunds</div>
             </motion.div>
 
-            {/* Projected Total Sales (Year) - Simplified card, gauge moved to charts section */}
+            {/* Yearly Sales Progress Gauge - Replaces Projected (Year) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-white border-2 border-neutral-200 hover:border-primary hover:shadow-md transition-all p-4 md:p-6 rounded-xl"
-              data-testid="projected-sales-card"
+              className="bg-white border-2 border-neutral-200 hover:border-primary hover:shadow-md transition-all p-3 md:p-4 rounded-xl"
+              data-testid="yearly-progress-gauge"
             >
-              <div className="flex items-start justify-between mb-3 md:mb-4">
-                <Target className="w-4 h-4 md:w-5 md:h-5 text-primary" />
-                <span className="text-xs font-medium text-primary">{projectedProgress}%</span>
+              <div className="text-xs text-neutral-500 uppercase tracking-wider text-center mb-1">Yearly Progress</div>
+              <GaugeChart 
+                value={parseFloat(projectedProgress)} 
+                target={85} 
+                size={160} 
+              />
+              <div className="text-center mt-1">
+                <div className="text-xs text-neutral-400">Target: 85%</div>
               </div>
-              <div className="font-mono text-2xl md:text-3xl font-medium text-primary mb-1">
-                €{stats?.projected_total_sales_year?.toLocaleString() || '0'}
-              </div>
-              <div className="text-xs text-neutral-500 uppercase tracking-wider">Projected (Year)</div>
             </motion.div>
 
             {/* New Metrics */}
