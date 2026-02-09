@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import api from '../utils/api';
 
@@ -25,14 +25,12 @@ export default function AuthCallback() {
 
         const response = await api.post('/auth/session', { session_id: sessionId });
         
-        // Store token in both cookie and localStorage for mobile compatibility
+        // Store token in localStorage (primary method for custom domains)
         const token = response.data.session_token;
-        
-        // Set cookie - simplified for better mobile support
-        document.cookie = `session_token=${token}; path=/; max-age=604800; secure; samesite=strict`;
-        
-        // Also store in localStorage as fallback for mobile browsers
         localStorage.setItem('session_token', token);
+        
+        // Also set cookie with lax samesite for better compatibility
+        document.cookie = `session_token=${token}; path=/; max-age=604800; samesite=lax`;
 
         navigate('/dashboard', { state: { user: response.data.user }, replace: true });
       } catch (error) {
