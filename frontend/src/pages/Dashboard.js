@@ -404,7 +404,7 @@ export default function Dashboard({ user }) {
               <div className="text-xs text-neutral-500 uppercase tracking-wider">Refunds</div>
             </motion.div>
 
-            {/* Yearly Sales Progress Gauge - Replaces Projected (Year) */}
+            {/* Projected Year Sales Gauge */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -412,15 +412,12 @@ export default function Dashboard({ user }) {
               className="bg-white border-2 border-neutral-200 hover:border-primary hover:shadow-md transition-all p-3 md:p-4 rounded-xl"
               data-testid="yearly-progress-gauge"
             >
-              <div className="text-xs text-neutral-500 uppercase tracking-wider text-center mb-1">Yearly Progress</div>
+              <div className="text-xs text-neutral-500 uppercase tracking-wider text-center mb-2">Projected Year Sales</div>
               <GaugeChart 
                 value={parseFloat(projectedProgress)} 
-                target={85} 
+                projectedSales={stats?.projected_total_sales_year}
                 size={160} 
               />
-              <div className="text-center mt-1">
-                <div className="text-xs text-neutral-400">Target: 85%</div>
-              </div>
             </motion.div>
 
             {/* New Metrics */}
