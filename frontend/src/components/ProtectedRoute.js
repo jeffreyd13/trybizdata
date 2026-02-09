@@ -3,14 +3,26 @@ import { Navigate, useLocation } from 'react-router-dom';
 import api from '../utils/api';
 
 export default function ProtectedRoute({ children }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(
-    useLocation().state?.user ? true : null
-  );
-  const [user, setUser] = useState(useLocation().state?.user || null);
   const location = useLocation();
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    location.state?.user ? true : null
+  );
+  const [user, setUser] = useState(location.state?.user || null);
 
   useEffect(() => {
-    if (location.state?.user) return;
+    // If we already have user from navigation state, skip the check
+    if (location.state?.user) {
+      setIsAuthenticated(true);
+      setUser(location.state.user);
+      return;
+    }
+
+    // Check if we have a token in localStorage
+    const token = localStorage.getItem('session_token');
+    if (!token) {
+      setIsAuthenticated(false);
+      return;
+    }
 
     const checkAuth = async () => {
       try {
@@ -18,6 +30,9 @@ export default function ProtectedRoute({ children }) {
         setIsAuthenticated(true);
         setUser(response.data);
       } catch (error) {
+        // Clear invalid token
+        localStorage.removeItem('session_token');
+        document.cookie = 'session_token=; path=/; max-age=0';
         setIsAuthenticated(false);
       }
     };
