@@ -1,19 +1,19 @@
 import React from 'react';
 
-const GaugeChart = ({ value, target = 85, size = 200 }) => {
+const GaugeChart = ({ value, target = 85, size = 180 }) => {
   // Clamp value between 0 and 100
   const clampedValue = Math.min(Math.max(value, 0), 100);
   const clampedTarget = Math.min(Math.max(target, 0), 100);
   
-  // Calculate angles (180 degree arc, from left to right)
-  // 0% = -90deg (left), 100% = 90deg (right)
-  const valueAngle = -90 + (clampedValue / 100) * 180;
-  const targetAngle = -90 + (clampedTarget / 100) * 180;
+  // Calculate angles for downward-facing gauge
+  // 0% = 90deg (right), 100% = 270deg (left) - sweeps downward
+  const valueAngle = 90 + (clampedValue / 100) * 180;
+  const targetAngle = 90 + (clampedTarget / 100) * 180;
   
   const centerX = size / 2;
-  const centerY = size / 2 + 10;
-  const radius = size / 2 - 20;
-  const innerRadius = radius * 0.6;
+  const centerY = size / 2 - 15;
+  const radius = size / 2 - 25;
+  const innerRadius = radius * 0.65;
   
   // Helper to convert angle to coordinates
   const polarToCartesian = (angle, r) => {
@@ -42,45 +42,47 @@ const GaugeChart = ({ value, target = 85, size = 200 }) => {
     `;
   };
   
-  // Zone angles (0% = -90, 50% = 0, 75% = 45, 100% = 90)
-  const zones = [
-    { start: -90, end: 0, color: '#EF4444' },      // Red: 0-50%
-    { start: 0, end: 45, color: '#F59E0B' },       // Yellow: 50-75%
-    { start: 45, end: 90, color: '#22C55E' }       // Green: 75-100%
-  ];
+  // Two zones: achieved (green) and remaining (white/light gray)
+  const achievedEndAngle = 90 + (clampedValue / 100) * 180;
   
-  // Tick marks
+  // Tick marks at key positions
   const ticks = [0, 25, 50, 75, 100];
   
   // Needle path
-  const needleLength = radius - 5;
+  const needleLength = radius - 8;
   const needleEnd = polarToCartesian(valueAngle, needleLength);
-  const needleBase1 = polarToCartesian(valueAngle - 90, 6);
-  const needleBase2 = polarToCartesian(valueAngle + 90, 6);
+  const needleBase1 = polarToCartesian(valueAngle - 90, 5);
+  const needleBase2 = polarToCartesian(valueAngle + 90, 5);
   
   // Target marker
-  const targetOuter = polarToCartesian(targetAngle, radius + 5);
-  const targetInner = polarToCartesian(targetAngle, innerRadius - 5);
+  const targetOuter = polarToCartesian(targetAngle, radius + 8);
+  const targetInner = polarToCartesian(targetAngle, innerRadius - 8);
   
   return (
     <div className="flex flex-col items-center">
-      <svg width={size} height={size / 2 + 50} viewBox={`0 0 ${size} ${size / 2 + 50}`}>
-        {/* Gauge arcs */}
-        {zones.map((zone, index) => (
+      <svg width={size} height={size / 2 + 30} viewBox={`0 0 ${size} ${size / 2 + 30}`}>
+        {/* Background arc (unmet goal - light gray/white) */}
+        <path
+          d={createArc(90, 270, radius, innerRadius)}
+          fill="#E5E7EB"
+          stroke="#D1D5DB"
+          strokeWidth={1}
+        />
+        
+        {/* Achieved arc (green) */}
+        {clampedValue > 0 && (
           <path
-            key={index}
-            d={createArc(zone.start, zone.end, radius, innerRadius)}
-            fill={zone.color}
-            opacity={0.9}
+            d={createArc(90, achievedEndAngle, radius, innerRadius)}
+            fill="#22C55E"
           />
-        ))}
+        )}
         
         {/* Tick marks and labels */}
         {ticks.map((tick) => {
-          const angle = -90 + (tick / 100) * 180;
-          const outerPoint = polarToCartesian(angle, radius + 2);
-          const innerPoint = polarToCartesian(angle, radius - 5);
-          const labelPoint = polarToCartesian(angle, radius + 18);
+          const angle = 90 + (tick / 100) * 180;
+          const outerPoint = polarToCartesian(angle, radius + 3);
+          const innerPoint = polarToCartesian(angle, radius - 4);
+          const labelPoint = polarToCartesian(angle, radius + 16);
           
           return (
             <g key={tick}>
@@ -89,16 +91,16 @@ const GaugeChart = ({ value, target = 85, size = 200 }) => {
                 y1={innerPoint.y}
                 x2={outerPoint.x}
                 y2={outerPoint.y}
-                stroke="#333"
-                strokeWidth={2}
+                stroke="#6B7280"
+                strokeWidth={1.5}
               />
               <text
                 x={labelPoint.x}
                 y={labelPoint.y}
                 textAnchor="middle"
                 dominantBaseline="middle"
-                className="text-xs font-medium fill-neutral-600"
-                style={{ fontSize: '11px' }}
+                className="fill-neutral-500"
+                style={{ fontSize: '9px', fontWeight: '500' }}
               >
                 {tick}%
               </text>
@@ -117,25 +119,12 @@ const GaugeChart = ({ value, target = 85, size = 200 }) => {
         />
         
         {/* Target triangle marker */}
-        <polygon
-          points={`
-            ${targetOuter.x},${targetOuter.y}
-            ${targetOuter.x - 6},${targetOuter.y - 10}
-            ${targetOuter.x + 6},${targetOuter.y - 10}
-          `}
+        <circle
+          cx={targetOuter.x}
+          cy={targetOuter.y}
+          r={4}
           fill="#EF4444"
-          transform={`rotate(${targetAngle + 90}, ${targetOuter.x}, ${targetOuter.y})`}
         />
-        
-        {/* Target label */}
-        <text
-          x={targetOuter.x + 25}
-          y={targetOuter.y - 5}
-          className="text-xs font-semibold fill-red-500"
-          style={{ fontSize: '12px' }}
-        >
-          Target
-        </text>
         
         {/* Needle */}
         <polygon
@@ -151,17 +140,17 @@ const GaugeChart = ({ value, target = 85, size = 200 }) => {
         <circle
           cx={centerX}
           cy={centerY}
-          r={8}
+          r={6}
           fill="#1F2937"
         />
         
         {/* Value display */}
         <text
           x={centerX}
-          y={centerY + 35}
+          y={centerY + 30}
           textAnchor="middle"
           className="font-mono font-bold fill-neutral-800"
-          style={{ fontSize: '24px' }}
+          style={{ fontSize: '18px' }}
         >
           {clampedValue.toFixed(0)}%
         </text>
