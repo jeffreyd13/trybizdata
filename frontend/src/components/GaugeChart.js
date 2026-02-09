@@ -1,19 +1,19 @@
 import React from 'react';
 
-const GaugeChart = ({ value, target = 85, size = 180 }) => {
+const GaugeChart = ({ value, projectedSales, size = 180 }) => {
   // Clamp value between 0 and 100
   const clampedValue = Math.min(Math.max(value, 0), 100);
-  const clampedTarget = Math.min(Math.max(target, 0), 100);
   
-  // Calculate angles for downward-facing gauge
-  // 0% = 90deg (right), 100% = 270deg (left) - sweeps downward
-  const valueAngle = 90 + (clampedValue / 100) * 180;
-  const targetAngle = 90 + (clampedTarget / 100) * 180;
+  // Calculate angles for speedometer style (upside-down U, opening downward)
+  // 0% = -180deg (left), 100% = 0deg (right) - arc curves downward like a rainbow
+  const startAngle = -180;
+  const endAngle = 0;
+  const valueAngle = startAngle + (clampedValue / 100) * 180;
   
   const centerX = size / 2;
-  const centerY = size / 2 - 15;
-  const radius = size / 2 - 25;
-  const innerRadius = radius * 0.65;
+  const centerY = size / 2;
+  const radius = size / 2 - 20;
+  const innerRadius = radius * 0.7;
   
   // Helper to convert angle to coordinates
   const polarToCartesian = (angle, r) => {
@@ -25,13 +25,13 @@ const GaugeChart = ({ value, target = 85, size = 180 }) => {
   };
   
   // Create arc path
-  const createArc = (startAngle, endAngle, outerR, innerR) => {
-    const start = polarToCartesian(startAngle, outerR);
-    const end = polarToCartesian(endAngle, outerR);
-    const innerStart = polarToCartesian(endAngle, innerR);
-    const innerEnd = polarToCartesian(startAngle, innerR);
+  const createArc = (startAng, endAng, outerR, innerR) => {
+    const start = polarToCartesian(startAng, outerR);
+    const end = polarToCartesian(endAng, outerR);
+    const innerStart = polarToCartesian(endAng, innerR);
+    const innerEnd = polarToCartesian(startAng, innerR);
     
-    const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
+    const largeArcFlag = Math.abs(endAng - startAng) > 180 ? 1 : 0;
     
     return `
       M ${start.x} ${start.y}
@@ -42,28 +42,21 @@ const GaugeChart = ({ value, target = 85, size = 180 }) => {
     `;
   };
   
-  // Two zones: achieved (green) and remaining (white/light gray)
-  const achievedEndAngle = 90 + (clampedValue / 100) * 180;
-  
   // Tick marks at key positions
   const ticks = [0, 25, 50, 75, 100];
   
-  // Needle path
-  const needleLength = radius - 8;
+  // Needle
+  const needleLength = radius - 5;
   const needleEnd = polarToCartesian(valueAngle, needleLength);
-  const needleBase1 = polarToCartesian(valueAngle - 90, 5);
-  const needleBase2 = polarToCartesian(valueAngle + 90, 5);
-  
-  // Target marker
-  const targetOuter = polarToCartesian(targetAngle, radius + 8);
-  const targetInner = polarToCartesian(targetAngle, innerRadius - 8);
+  const needleBase1 = polarToCartesian(valueAngle - 90, 4);
+  const needleBase2 = polarToCartesian(valueAngle + 90, 4);
   
   return (
     <div className="flex flex-col items-center">
-      <svg width={size} height={size / 2 + 30} viewBox={`0 0 ${size} ${size / 2 + 30}`}>
-        {/* Background arc (unmet goal - light gray/white) */}
+      <svg width={size} height={size / 2 + 45} viewBox={`0 0 ${size} ${size / 2 + 45}`}>
+        {/* Background arc (unmet goal - light gray) */}
         <path
-          d={createArc(90, 270, radius, innerRadius)}
+          d={createArc(startAngle, endAngle, radius, innerRadius)}
           fill="#E5E7EB"
           stroke="#D1D5DB"
           strokeWidth={1}
@@ -72,17 +65,17 @@ const GaugeChart = ({ value, target = 85, size = 180 }) => {
         {/* Achieved arc (green) */}
         {clampedValue > 0 && (
           <path
-            d={createArc(90, achievedEndAngle, radius, innerRadius)}
+            d={createArc(startAngle, valueAngle, radius, innerRadius)}
             fill="#22C55E"
           />
         )}
         
-        {/* Tick marks and labels */}
+        {/* Tick marks */}
         {ticks.map((tick) => {
-          const angle = 90 + (tick / 100) * 180;
-          const outerPoint = polarToCartesian(angle, radius + 3);
-          const innerPoint = polarToCartesian(angle, radius - 4);
-          const labelPoint = polarToCartesian(angle, radius + 16);
+          const angle = startAngle + (tick / 100) * 180;
+          const outerPoint = polarToCartesian(angle, radius + 2);
+          const innerPoint = polarToCartesian(angle, radius - 3);
+          const labelPoint = polarToCartesian(angle, radius + 14);
           
           return (
             <g key={tick}>
@@ -100,31 +93,13 @@ const GaugeChart = ({ value, target = 85, size = 180 }) => {
                 textAnchor="middle"
                 dominantBaseline="middle"
                 className="fill-neutral-500"
-                style={{ fontSize: '9px', fontWeight: '500' }}
+                style={{ fontSize: '8px', fontWeight: '500' }}
               >
                 {tick}%
               </text>
             </g>
           );
         })}
-        
-        {/* Target line */}
-        <line
-          x1={targetInner.x}
-          y1={targetInner.y}
-          x2={targetOuter.x}
-          y2={targetOuter.y}
-          stroke="#EF4444"
-          strokeWidth={2}
-        />
-        
-        {/* Target triangle marker */}
-        <circle
-          cx={targetOuter.x}
-          cy={targetOuter.y}
-          r={4}
-          fill="#EF4444"
-        />
         
         {/* Needle */}
         <polygon
@@ -140,19 +115,30 @@ const GaugeChart = ({ value, target = 85, size = 180 }) => {
         <circle
           cx={centerX}
           cy={centerY}
-          r={6}
+          r={5}
           fill="#1F2937"
         />
         
-        {/* Value display */}
+        {/* Current percentage display */}
         <text
           x={centerX}
-          y={centerY + 30}
+          y={centerY + 22}
           textAnchor="middle"
           className="font-mono font-bold fill-neutral-800"
-          style={{ fontSize: '18px' }}
+          style={{ fontSize: '16px' }}
         >
           {clampedValue.toFixed(0)}%
+        </text>
+        
+        {/* Projected sales at bottom */}
+        <text
+          x={centerX}
+          y={centerY + 40}
+          textAnchor="middle"
+          className="fill-neutral-600"
+          style={{ fontSize: '10px', fontWeight: '500' }}
+        >
+          €{projectedSales?.toLocaleString() || '0'}
         </text>
       </svg>
     </div>
