@@ -411,7 +411,7 @@ async def sync_data(request: Request, connection_id: str):
         raise HTTPException(status_code=500, detail=f"Sync failed: {str(e)}")
 
 @api_router.get("/dashboard/stats")
-async def get_dashboard_stats(request: Request):
+async def get_dashboard_stats(request: Request, period: str = "month", start_date: Optional[str] = None, end_date: Optional[str] = None):
     user = await get_user_from_cookie(request)
     if not user:
         raise HTTPException(status_code=401, detail="Not authenticated")
@@ -421,8 +421,11 @@ async def get_dashboard_stats(request: Request):
     if api_config:
         try:
             async with httpx.AsyncClient() as client:
+                url = f"{api_config['base_url']}{api_config['endpoints'].get('sales', '/sales')}?period={period}"
+                if start_date and end_date:
+                    url += f"&start_date={start_date}&end_date={end_date}"
                 response = await client.get(
-                    f"{api_config['base_url']}{api_config['endpoints'].get('sales', '/sales')}",
+                    url,
                     headers=api_config.get("headers", {}),
                     timeout=10.0
                 )
@@ -430,32 +433,67 @@ async def get_dashboard_stats(request: Request):
         except:
             pass
     
+    # Generate mock data based on period
+    # Base values that scale based on period
+    period_multipliers = {
+        "day": 0.033,
+        "week": 0.23,
+        "month": 1,
+        "year": 12,
+        "custom": 1
+    }
+    multiplier = period_multipliers.get(period, 1)
+    
+    base_sales = 125430.50
+    total_sales = round(base_sales * multiplier, 2)
+    total_sales_prev_year = round(total_sales * 0.85, 2)  # 15% growth YoY
+    
+    base_orders = 1847
+    total_orders = int(base_orders * multiplier)
+    
+    gross_margin = 42.5
+    gross_margin_prev_year = 39.8  # 2.7pp improvement YoY
+    
+    # Projected total sales for the year
+    projected_total_sales_year = round(base_sales * 12 * 1.2, 2)  # 20% growth target
+    
+    # Generate sales trend based on period
+    sales_trend = []
+    if period == "day":
+        for i in range(24):
+            sales_trend.append({"date": f"{i:02d}:00", "amount": int(500 + (i * 50) + (i % 3) * 100)})
+    elif period == "week":
+        days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+        for day in days:
+            sales_trend.append({"date": day, "amount": int(15000 + (days.index(day) * 1000))})
+    elif period == "month":
+        for i in range(1, 8):
+            sales_trend.append({"date": f"2025-01-0{i}", "amount": 12500 + (i * 500)})
+    else:  # year
+        months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        for month in months:
+            sales_trend.append({"date": month, "amount": int(100000 + (months.index(month) * 5000))})
+    
     return {
-        "total_sales": 125430.50,
-        "total_orders": 1847,
-        "failed_orders": 23,
-        "refunds": 12,
-        "customer_satisfaction": 4.7,
+        "total_sales": total_sales,
+        "total_sales_prev_year": total_sales_prev_year,
+        "total_orders": total_orders,
+        "failed_orders": int(23 * multiplier),
+        "refunds": int(12 * multiplier),
+        "projected_total_sales_year": projected_total_sales_year,
         "revenue_per_product": 67.95,
-        "gross_margin": 42.5,
+        "gross_margin": gross_margin,
+        "gross_margin_prev_year": gross_margin_prev_year,
         "contribution_margin_per_order": 28.50,
-        "returning_customers": 645,
-        "new_customers": 1202,
+        "returning_customers": int(645 * multiplier),
+        "new_customers": int(1202 * multiplier),
         "revenue_per_visitor": 15.75,
-        "sales_trend": [
-            {"date": "2025-01-01", "amount": 12500},
-            {"date": "2025-01-02", "amount": 15000},
-            {"date": "2025-01-03", "amount": 13500},
-            {"date": "2025-01-04", "amount": 17000},
-            {"date": "2025-01-05", "amount": 16500},
-            {"date": "2025-01-06", "amount": 18000},
-            {"date": "2025-01-07", "amount": 20000}
-        ],
+        "sales_trend": sales_trend,
         "revenue_by_product": [
-            {"product": "Product A", "revenue": 45000},
-            {"product": "Product B", "revenue": 35000},
-            {"product": "Product C", "revenue": 25000},
-            {"product": "Product D", "revenue": 20430}
+            {"product": "Product A", "revenue": int(45000 * multiplier)},
+            {"product": "Product B", "revenue": int(35000 * multiplier)},
+            {"product": "Product C", "revenue": int(25000 * multiplier)},
+            {"product": "Product D", "revenue": int(20430 * multiplier)}
         ],
         "recent_transactions": [
             {"id": "TXN001", "customer": "John Doe", "amount": 234.50, "status": "completed", "date": "2025-01-07"},
