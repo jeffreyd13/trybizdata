@@ -10,6 +10,7 @@ import {
   Calendar, Target, ChevronDown
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
+import GaugeChart from '../components/GaugeChart';
 import api from '../utils/api';
 
 export default function Dashboard({ user }) {
