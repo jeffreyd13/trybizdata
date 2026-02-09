@@ -47,7 +47,10 @@ Create a SaaS product named "trybizdata" - a CRM live dashboard that syncs with 
 - [x] Production build cache fix (December 2025)
 - [x] Fixed .gitignore blocking .env files (deployment blocker)
 - [x] Improved cookie handling for cross-domain compatibility
-- [x] **Full mobile responsiveness** - All pages (Landing, Login, Dashboard, Docs, API Config, Sheets Setup, Subscription) optimized for mobile devices
+- [x] **Full mobile responsiveness** - All pages optimized for mobile devices
+- [x] **Date period filter** - Year, Month, Week, Day, Custom range
+- [x] **Year-over-year comparison** - Total Sales and Gross Margin show YoY changes
+- [x] **Projected Sales with Progress** - Replaced Customer Satisfaction with Projected Total Sales (Year) including progress bar
 
 ## Known Limitations
 - Dashboard metrics are currently MOCKED data
