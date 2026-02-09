@@ -7,7 +7,7 @@ import {
 import { 
   TrendingUp, Package, AlertCircle, RefreshCw, LogOut, Settings, 
   Database, FileText, ArrowUp, ArrowDown, DollarSign, Users, Eye, CreditCard, Menu, X,
-  Calendar, Target, ChevronDown
+  Calendar, ChevronDown
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import GaugeChart from '../components/GaugeChart';
