@@ -605,30 +605,6 @@ export default function Dashboard({ user }) {
                 </BarChart>
               </ResponsiveContainer>
             </motion.div>
-
-            {/* Yearly Sales Progress Gauge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.65 }}
-              className="bg-white border-2 border-neutral-200 p-4 md:p-6 rounded-xl"
-              data-testid="yearly-progress-gauge"
-            >
-              <h3 className="font-outfit text-lg md:text-xl font-medium mb-4">Yearly Sales Progress</h3>
-              <div className="flex flex-col items-center justify-center">
-                <GaugeChart 
-                  value={parseFloat(projectedProgress)} 
-                  target={85} 
-                  size={220} 
-                />
-                <div className="mt-4 text-center">
-                  <div className="text-sm text-neutral-600">
-                    <span className="font-semibold">€{stats?.total_sales?.toLocaleString() || '0'}</span> of <span className="font-semibold">€{stats?.projected_total_sales_year?.toLocaleString() || '0'}</span>
-                  </div>
-                  <div className="text-xs text-neutral-400 mt-1">Target: 85% of projected sales</div>
-                </div>
-              </div>
-            </motion.div>
           </div>
 
           {/* Recent Transactions */}
