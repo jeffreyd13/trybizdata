@@ -1,0 +1,156 @@
+{
+  "appName": "bizdata-kpi",
+  "testDate": "2026-02-10T21:17:29.351068Z",
+  "result": [
+    {
+      "route": "/api/",
+      "description": "Root API endpoint - Health check",
+      "iterations": 10,
+      "backend_perf_result": [
+        {
+          "provider": "preview",
+          "latencyInMs": 670.06,
+          "minLatencyInMs": 423.08,
+          "maxLatencyInMs": 1261.55
+        },
+        {
+          "provider": "caddy",
+          "latencyInMs": 330.38,
+          "minLatencyInMs": 219.34,
+          "maxLatencyInMs": 584.3
+        },
+        {
+          "provider": "cloudflare",
+          "latencyInMs": 510.28,
+          "minLatencyInMs": 241.81,
+          "maxLatencyInMs": 718.83
+        }
+      ]
+    },
+    {
+      "route": "/api/auth/me",
+      "description": "Get current authenticated user",
+      "iterations": 10,
+      "backend_perf_result": [
+        {
+          "provider": "preview",
+          "latencyInMs": 755.09,
+          "minLatencyInMs": 465.28,
+          "maxLatencyInMs": 1252.84
+        },
+        {
+          "provider": "caddy",
+          "latencyInMs": 551.85,
+          "minLatencyInMs": 316.3,
+          "maxLatencyInMs": 1165.82
+        },
+        {
+          "provider": "cloudflare",
+          "latencyInMs": 510.49,
+          "minLatencyInMs": 252.16,
+          "maxLatencyInMs": 770.92
+        }
+      ]
+    },
+    {
+      "route": "/api/subscription/status",
+      "description": "Get subscription status",
+      "iterations": 10,
+      "backend_perf_result": [
+        {
+          "provider": "preview",
+          "latencyInMs": 732.59,
+          "minLatencyInMs": 439.74,
+          "maxLatencyInMs": 1264.42
+        },
+        {
+          "provider": "caddy",
+          "latencyInMs": 441.19,
+          "minLatencyInMs": 278.16,
+          "maxLatencyInMs": 706.62
+        },
+        {
+          "provider": "cloudflare",
+          "latencyInMs": 370.26,
+          "minLatencyInMs": 255.35,
+          "maxLatencyInMs": 577.64
+        }
+      ]
+    },
+    {
+      "route": "/api/api-configs",
+      "description": "Get all API configurations",
+      "iterations": 10,
+      "backend_perf_result": [
+        {
+          "provider": "preview",
+          "latencyInMs": 752.36,
+          "minLatencyInMs": 432.69,
+          "maxLatencyInMs": 1189.56
+        },
+        {
+          "provider": "caddy",
+          "latencyInMs": 303.65,
+          "minLatencyInMs": 220.61,
+          "maxLatencyInMs": 530.98
+        },
+        {
+          "provider": "cloudflare",
+          "latencyInMs": 353.41,
+          "minLatencyInMs": 221.84,
+          "maxLatencyInMs": 615.29
+        }
+      ]
+    },
+    {
+      "route": "/api/sheets/connections",
+      "description": "Get sheet connections",
+      "iterations": 10,
+      "backend_perf_result": [
+        {
+          "provider": "preview",
+          "latencyInMs": 648.27,
+          "minLatencyInMs": 470.46,
+          "maxLatencyInMs": 805.22
+        },
+        {
+          "provider": "caddy",
+          "latencyInMs": 368.79,
+          "minLatencyInMs": 251.87,
+          "maxLatencyInMs": 667.53
+        },
+        {
+          "provider": "cloudflare",
+          "latencyInMs": 356.54,
+          "minLatencyInMs": 227.38,
+          "maxLatencyInMs": 562.62
+        }
+      ]
+    },
+    {
+      "route": "/api/dashboard/stats",
+      "description": "Get dashboard statistics",
+      "iterations": 10,
+      "backend_perf_result": [
+        {
+          "provider": "preview",
+          "latencyInMs": 626.18,
+          "minLatencyInMs": 411.19,
+          "maxLatencyInMs": 1084.53
+        },
+        {
+          "provider": "caddy",
+          "latencyInMs": 325.52,
+          "minLatencyInMs": 219.28,
+          "maxLatencyInMs": 561.07
+        },
+        {
+          "provider": "cloudflare",
+          "latencyInMs": 500.23,
+          "minLatencyInMs": 207.77,
+          "maxLatencyInMs": 2294.26
+        }
+      ]
+    }
+  ]
+}
